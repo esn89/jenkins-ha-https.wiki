@@ -1,4 +1,14 @@
-Steps to setting up the Client VPN with Jenkins.
+# Steps to setting up the Client VPN with Jenkins.
+
+## Overview:
+
+![clientvpnversion](https://github.com/esn89/jenkins-ha-https/blob/master/images/jenkinsclientvpn.png)
+
+Instead of having an application load balancer that's 'internet-facing' with a public IPv4 address, this design uses an 'internal' application load balancer that's in the private subnet, without a public IPv4 address.
+
+The client VPN that's deployed into the account's public subnets is what allows you to to communicate with the Jenkins' instance, via the internal application load balancer.
+
+## Steps:
 
 1. First, we need to generate some certificates and keys.  These also need to be imported into AWS Certificate Manager.  Follow steps 1-9 [here.](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/authentication-authorization.html) 
 
@@ -33,6 +43,8 @@ route 10.8.0.0 255.255.252.0
 7. Add the key and and cert section.  
 If you followed the guide for generating keys from step 1, you will need to copy the contents of the `client.domain.tld.key` and paste it between ```<key>``` and ```</key>``` in the .ovpn config file.
 Also, the contents of `client.domain.tld.crt` needs to be pasted in between ```<cert>``` and ```</cert>```.
+
+[Example .ovpn config file here](https://github.com/esn89/jenkins-ha-https/wiki/Example-.ovpn-config-file)
 
 
 8. Import your .ovpn config file into your VPN client and access your Jenkins via it's load balancer DNS name.
