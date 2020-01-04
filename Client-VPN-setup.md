@@ -49,4 +49,4 @@ If you followed the guide for generating keys from step 1, you will need to copy
 
 
 8. Import your .ovpn config file into your VPN client and access your Jenkins via it's load balancer DNS name.
-```sceptre list outputs prod/jenkinsapplication```
+```sceptre list outputs prod/jenkinsapplication``` and follow the steps [here](https://github.com/esn89/jenkins-ha-https#accessing-your-jenkins) to unlock your Jenkins.
