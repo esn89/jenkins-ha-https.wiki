@@ -29,16 +29,16 @@ create prod/jenkinsapplication.yaml
 
 6. Add your routes to the .ovpn file.
 
-```
-$VPC_CIDR $NETMASK
-$CLIENT_VPN_CIDR $NETMASK
-```
-For example, if my VPC CIDR was: 10.0.0.0/16 and my client VPN's cidr was: 10.8.0.0/22, I would have:
-```
-route 10.0.0.0 255.255.0.0
-route 10.8.0.0 255.255.252.0
-```
-[This tool will help.](http://jodies.de/ipcalc)
+    ```
+    $VPC_CIDR $NETMASK
+    $CLIENT_VPN_CIDR $NETMASK
+    ```
+    For example, if my VPC CIDR was: 10.0.0.0/16 and my client VPN's cidr was: 10.8.0.0/22, I would have:
+    ```
+    route 10.0.0.0 255.255.0.0
+    route 10.8.0.0 255.255.252.0
+    ```
+    [This tool will help.](http://jodies.de/ipcalc)
 
 7. Add the key and and cert section.  
 If you followed the guide for generating keys from step 1, you will need to copy the contents of the `client.domain.tld.key` and paste it between ```<key>``` and ```</key>``` in the .ovpn config file.
